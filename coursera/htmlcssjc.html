@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Faisal's Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      background: #f7f9fa;
+      color: #222;
+    }
+    /* Top-left styled name */
+    .profile-name {
+      position: absolute;
+      top: 20px;
+      left: 30px;
+      font-size: 2.2rem;
+      font-weight: bold;
+      color: #2e86de;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, #2e86de 60%, #00b894 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    /* Navigation bar */
+    nav {
+      margin-top: 80px;
+      display: flex;
+      justify-content: center;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(44, 62, 80, 0.07);
+      border-radius: 0 0 12px 12px;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 40px;
+      padding: 0;
+      margin: 0;
+    }
+    nav li {
+      font-size: 1.1rem;
+      padding: 18px 0;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: #2d3436;
+      border-bottom: 2px solid transparent;
+    }
+    nav li:hover {
+      font-weight: bold;
+      color: #0984e3;
+      text-decoration: underline;
+      border-bottom: 2px solid #0984e3;
+      background: #f1f2f6;
+    }
+    /* Home icon */
+    .home-icon {
+      position: absolute;
+      top: 22px;
+      right: 30px;
+      font-size: 2.2rem;
+      color: #00b894;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+    .home-icon:hover {
+      color: #2e86de;
+    }
+    /* About Me section */
+    .about-section {
+      margin: 120px auto 40px auto;
+      max-width: 700px;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 16px rgba(44, 62, 80, 0.09);
+      padding: 32px;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    .profile-img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #2e86de;
+      box-shadow: 0 2px 8px rgba(44, 62, 80, 0.12);
+    }
+    .about-text {
+      flex: 1;
+    }
+    .about-text h2 {
+      margin: 0 0 10px 0;
+      font-size: 1.7rem;
+      color: #2e86de;
+    }
+    .about-text p {
+      margin: 0;
+      font-size: 1.1rem;
+      color: #636e72;
+    }
+    /* Skills section */
+    .skills-section {
+      max-width: 700px;
+      margin: 0 auto 40px auto;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 16px rgba(44, 62, 80, 0.09);
+      padding: 32px;
+    }
+    .skills-title {
+      font-size: 1.4rem;
+      color: #00b894;
+      margin-bottom: 18px;
+      font-weight: bold;
+    }
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .skill-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #f1f2f6;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 1.1rem;
+      box-shadow: 0 2px 8px rgba(44, 62, 80, 0.07);
+    }
+    .skill-item img, .skill-item i {
+      width: 28px;
+      height: 28px;
+      font-size: 1.5rem;
+    }
+    /* Projects section */
+    .projects-section {
+      max-width: 700px;
+      margin: 0 auto 40px auto;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 16px rgba(44, 62, 80, 0.09);
+      padding: 32px;
+    }
+    .projects-title {
+      font-size: 1.4rem;
+      color: #2e86de;
+      margin-bottom: 18px;
+      font-weight: bold;
+    }
+    .project-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .project-item {
+      background: #f1f2f6;
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-size: 1.1rem;
+      box-shadow: 0 2px 8px rgba(44, 62, 80, 0.07);
+      border-left: 5px solid #00b894;
+    }
+    .project-item h3 {
+      margin: 0 0 6px 0;
+      font-size: 1.15rem;
+      color: #0984e3;
+    }
+    .project-item p {
+      margin: 0;
+      color: #636e72;
+    }
+    /* Recommendations section */
+    .recommendations-section {
+      max-width: 700px;
+      margin: 0 auto 40px auto;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 16px rgba(44, 62, 80, 0.09);
+      padding: 32px;
+    }
+    .recommendations-title {
+      font-size: 1.4rem;
+      color: #00b894;
+      margin-bottom: 18px;
+      font-weight: bold;
+    }
+    .recommendation-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .recommendation-item {
+      background: #f1f2f6;
+      border-radius: 8px;
+      padding: 12px 18px;
+      font-size: 1.05rem;
+      box-shadow: 0 2px 8px rgba(44, 62, 80, 0.07);
+      border-left: 5px solid #2e86de;
+    }
+    /* Add recommendation form */
+    .add-recommendation {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .add-recommendation input {
+      flex: 1;
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid #b2bec3;
+      font-size: 1rem;
+    }
+    .add-recommendation button {
+      background: #00b894;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 18px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .add-recommendation button:hover {
+      background: #2e86de;
+    }
+    /* Popup message */
+    .popup {
+      display: none;
+      position: fixed;
+      top: 30%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #fff;
+      color: #00b894;
+      font-size: 1.2rem;
+      font-weight: bold;
+      padding: 24px 40px;
+      border-radius: 12px;
+      box-shadow: 0 8px 32px rgba(44, 62, 80, 0.18);
+      z-index: 9999;
+      border: 2px solid #00b894;
+    }
+    .popup.show {
+      display: block;
+      animation: fadeIn 0.4s;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    /* Responsive */
+    @media (max-width: 800px) {
+      .about-section, .skills-section, .projects-section, .recommendations-section {
+        max-width: 98vw;
+        padding: 18px;
+        flex-direction: column;
+        gap: 18px;
+      }
+      .profile-name, .home-icon {
+        font-size: 1.3rem;
+        top: 10px;
+        left: 10px;
+        right: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Home Icon -->
+  <span class="home-icon"><i class="fas fa-home"></i></span>
+  <!-- Top-left styled name -->
+  <div class="profile-name">Faisal HRBK</div>
+  <!-- Navigation Bar -->
+  <nav>
+    <ul>
+      <li id="about-link">About</li>
+      <li id="project-link">Project details</li>
+      <li id="skills-link">Skills</li>
+      <li id="recommendations-link">Recommendations</li>
+    </ul>
+  </nav>
+  <!-- About Me Section -->
+  <section class="about-section" id="about">
+    <img src="wa-923555255274-dp.jpg" alt="Profile Image" class="profile-img">
+    <div class="about-text">
+      <h2>Faisal HRBK</h2>
+      <p>Data Scientist & Web Developer passionate about building impactful solutions. Experienced in Python, Machine Learning, and modern web technologies. Always learning, always building.</p>
+    </div>
+  </section>
+  <!-- Skills Section -->
+  <section class="skills-section" id="skills">
+    <div class="skills-title">Skills</div>
+    <div class="skills-list">
+      <div class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python"> Python</div>
+      <div class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5"> HTML5</div>
+      <div class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3"> CSS3</div>
+      <div class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript"> JavaScript</div>
+      <div class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL"> MySQL</div>
+    </div>
+  </section>
+  <!-- Projects Section -->
+  <section class="projects-section" id="projects">
+    <div class="projects-title">Projects</div>
+    <div class="project-list">
+      <div class="project-item">
+        <h3>Smart Traffic Prediction</h3>
+        <p>Developed a machine learning model to predict city traffic using real-time sensor data and weather APIs.</p>
+      </div>
+      <div class="project-item">
+        <h3>Personal Portfolio Website</h3>
+        <p>Designed and deployed a responsive portfolio site using HTML, CSS, and JavaScript with interactive features.</p>
+      </div>
+      <div class="project-item">
+        <h3>Customer Churn Analysis</h3>
+        <p>Analyzed telecom customer data to predict churn and visualize insights using Python and Tableau.</p>
+      </div>
+    </div>
+  </section>
+  <!-- Recommendations Section -->
+  <section class="recommendations-section" id="recommendations">
+    <div class="recommendations-title">Recommendations</div>
+    <div class="recommendation-list" id="recommendation-list">
+      <div class="recommendation-item">Faisal is a dedicated learner and always delivers quality work.</div>
+      <div class="recommendation-item">Great teamwork and communication skills in collaborative projects.</div>
+      <div class="recommendation-item">Strong analytical skills and attention to detail in data science tasks.</div>
+    </div>
+    <form class="add-recommendation" id="add-recommendation-form" onsubmit="return false;">
+      <input type="text" id="new-recommendation" placeholder="Add a new recommendation..." required>
+      <button type="submit">Submit</button>
+    </form>
+  </section>
+  <!-- Popup Message -->
+  <div class="popup" id="popup-message">Thank you for leaving a recommendation!</div>
+  <script>
+    // Add new recommendation
+    document.getElementById('add-recommendation-form').onsubmit = function() {
+      var input = document.getElementById('new-recommendation');
+      var text = input.value.trim();
+      if (text) {
+        var list = document.getElementById('recommendation-list');
+        var div = document.createElement('div');
+        div.className = 'recommendation-item';
+        div.textContent = text;
+        list.appendChild(div);
+        input.value = '';
+        showPopup();
+      }
+    };
+    // Show popup
+    function showPopup() {
+      var popup = document.getElementById('popup-message');
+      popup.classList.add('show');
+      setTimeout(function() {
+        popup.classList.remove('show');
+      }, 2000);
+    }
+    // Navigation scroll
+    document.getElementById('about-link').onclick = function() {
+      document.getElementById('about').scrollIntoView({behavior: 'smooth'});
+    };
+    document.getElementById('skills-link').onclick = function() {
+      document.getElementById('skills').scrollIntoView({behavior: 'smooth'});
+    };
+    document.getElementById('project-link').onclick = function() {
+      document.getElementById('projects').scrollIntoView({behavior: 'smooth'});
+    };
+    document.getElementById('recommendations-link').onclick = function() {
+      document.getElementById('recommendations').scrollIntoView({behavior: 'smooth'});
+    };
+    // Home icon scrolls to top
+    document.querySelector('.home-icon').onclick = function() {
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    };
+  </script>
+</body>
+</html>
